@@ -79,6 +79,8 @@ system-config-printer
 # which is too big for the ISO)
 noto-fonts-emoji
 wqy-zenhei
+# an English dictionary, so Rivet Notes checks spelling
+hunspell-en_us
 
 # --- small userspace that makes the live session usable --------------------
 sudo
