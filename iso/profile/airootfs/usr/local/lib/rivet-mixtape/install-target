@@ -25,7 +25,7 @@ packages=(
   wl-clipboard grim slurp xwayland-satellite qt6-wayland htop
   firefox xdg-utils fish cachyos-fish-config pipewire-pulse pipewire-alsa bluez bluez-utils
   nm-connection-editor networkmanager-openvpn udisks2 ntfs-3g gparted xorg-xhost cups system-config-printer
-  cachyos-packageinstaller noto-fonts-emoji noto-fonts-cjk
+  cachyos-packageinstaller noto-fonts-emoji noto-fonts-cjk hunspell-en_us
 )
 
 case "$phase" in
