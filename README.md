@@ -15,7 +15,7 @@ A CachyOS-based live ISO you can boot, try and install. Softcore's scrolling col
 ![Status: early](https://img.shields.io/badge/status-early-yellow)
 
 **Try the whole desktop. Commit to nothing.** It starts straight into Softcore and Rivet Shell,
-with every released Rivet app but Rivet Manager, from Rivet's own pacman repository, plus Firefox and the
+with every released Rivet app, from Rivet's own pacman repository, plus Firefox and the
 everyday basics the Rivet apps leave to others. Start it in a virtual machine
 or from a USB stick: nothing gets installed until you ask, and a restart puts everything back.
 
@@ -49,8 +49,10 @@ are pre-releases. [Where it's going](#where-its-going) has what comes next.
   printing, NetworkManager's connection editor for VPNs and trickier Wi-Fi, and fonts for emoji
   and for Chinese, Japanese and Korean.
 - CachyOS's kernel (`linux-cachyos`), PipeWire, NetworkManager, `grim`, `slurp`,
-  `wl-clipboard` and `htop`. No other desktop, and no Rivet Manager: pacman updates the Rivet
-  packages with the rest of the system.
+  `wl-clipboard` and `htop`. No other desktop.
+- **Rivet Manager as the system's updater**, once installed: its tray says when updates are
+  ready, and one Update Now covers CachyOS's, Arch's and Rivet's packages and any Flatpak apps.
+  The live session isn't updated.
 
 Every Rivet package comes from the signed `[rivet]` repository that
 [rivetsoft/apps](https://github.com/rivetsoft/apps) publishes, and each release's notes list
@@ -108,8 +110,9 @@ packages and your account, and no desktop page: the Rivet desktop is the desktop
 It downloads a fresh CachyOS from CachyOS's repositories and adds `rivet-desktop` from Rivet's,
 so it needs an internet connection. What you get is a plain CachyOS install (it calls itself
 CachyOS) with CachyOS's repositories, mirrors and keys, plus Rivet's `[rivet]` repository and
-key, so one `sudo pacman -Syu` updates all of it. There's no Rivet Manager: pacman keeps the
-Rivet apps up to date too.
+key. Rivet Manager updates all of it: its tray tells you when updates are ready, its System
+view shows what would change and how much it downloads, and Update Now runs the one
+`pacman -Syu` that `sudo pacman -Syu` in a terminal would, then updates any Flatpak apps.
 
 It starts at Rivet Greeter, and signs you in to Softcore and Rivet Shell in Dusk and the Retro
 style, like the live session, with fish as your shell. Firefox and the rest of the basics come

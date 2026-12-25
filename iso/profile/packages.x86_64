@@ -14,7 +14,7 @@ limine
 
 # --- Rivet desktop from Rivet's signed [rivet] repository ------------------
 # rivet-desktop brings Softcore, Rivet Shell, Rivet Greeter with greetd, every
-# released app but Rivet Manager (pacman updates them instead), the wallpapers,
+# released app (Rivet Manager among them, the installed system's updater), the wallpapers,
 # Rivet's keyring, the Noto fonts and the desktop portals, and makes the apps
 # the defaults. The ISO's own greetd settings are in airootfs/etc/greetd.
 rivet-desktop

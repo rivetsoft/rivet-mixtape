@@ -41,6 +41,9 @@ case "$phase" in
       /etc/skel/.config/rivet-shell/settings >"$skel/.config/rivet-shell/settings"
     sed -e '/^# Live session only:/,/^shadows=false$/d' \
       /etc/skel/.config/softcore/settings >"$skel/.config/softcore/settings"
+    # Rivet Manager's tray, which says when the system has updates. Softcore runs no autostart
+    # entries, so it starts from here; the live session, which is never updated, goes without.
+    printf '%s\n%s\n' "# Rivet Manager's tray: it looks for system updates and says when they're ready." 'spawn=rivet-manager --tray' >>"$skel/.config/softcore/settings"
     install -m644 /etc/skel/.config/user-dirs.dirs /etc/skel/.config/user-dirs.locale "$skel/.config/"
     for dir in Desktop Documents Downloads Music Pictures Public Templates Videos; do
       install -d "$skel/$dir"

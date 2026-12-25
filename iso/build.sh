@@ -3,8 +3,8 @@
 # desktop: Softcore + Rivet Shell + the essential Rivet applications.
 #
 # Everything Rivet, Softcore and Rivet Greeter included, comes from Rivet's
-# signed pacman repository (never AppImages or Flatpaks). Rivet Manager is
-# deliberately not installed: keep the image simple.
+# signed pacman repository (never AppImages or Flatpaks). Rivet Manager comes
+# with rivet-desktop as the installed system's updater.
 #
 # Run as a normal user; only mkarchiso and the keyring setup are invoked
 # through sudo. Nothing is installed on the host.
