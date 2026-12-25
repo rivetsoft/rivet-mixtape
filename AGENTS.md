@@ -4,14 +4,17 @@
 
 Rivet Mixtape: a minimal CachyOS-based live ISO that boots straight into the Rivet desktop:
 Softcore (compositor, spawns Rivet Shell), Rivet Shell and every released Rivet
-app but Rivet Manager, all through the `rivet-desktop` package. Rivet Greeter is the login screen after logout; greetd autologins
+app, all through the `rivet-desktop` package. Rivet Manager is among them as the installed system's updater (pacman and Flatpak, rivetsoft/apps' docs/system-updates.md); it leaves a live session alone. Rivet Greeter is the login screen after logout; greetd autologins
 `liveuser` into Softcore. Install Rivet Mixtape (first in the dock) installs CachyOS with
 `rivet-desktop` through CachyOS's Calamares.
 
 ## Rules
 
 - Apps are installed with pacman from Rivet's signed `[rivet]` repository.
-  No AppImages, no Flatpaks, and no Rivet Manager — keep the image minimal.
+  No AppImages and no Flatpaks: keep the image minimal. Rivet Manager installs no apps here
+  (pacman has them); it updates the system. `install-target` starts its tray in each new
+  account's Softcore settings, since Softcore runs no autostart entries, and the live session
+  goes without it.
 - Beside the Rivet desktop, the ISO carries Firefox (the browser in `/etc/xdg/mimeapps.list`
   and the dock) and a few everyday basics from CachyOS's repositories, under "everyday basics" in
   `packages.x86_64`: add one only for a gap the Rivet apps and Rivet Shell leave, and add it to
