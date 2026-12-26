@@ -56,6 +56,10 @@ fi
 if ldd /usr/bin/calamares | grep -q 'libkpmcore\.so\.13 => not found'; then
   pacman -U --noconfirm https://archive.archlinux.org/packages/k/kpmcore/kpmcore-26.08.3-1-x86_64.pkg.tar.zst
 fi
+# The same for Boost's Python library: 3.4.2-10 wants 1.92's, and boost-libs is at 1.93.
+if ldd /usr/bin/calamares /usr/lib/calamares/modules/*/*.so | grep 'libboost_python314\.so\.1\.92\.0 => not found' >/dev/null; then
+  pacman -U --noconfirm https://archive.archlinux.org/packages/b/boost-libs/boost-libs-1.92.0-2-x86_64.pkg.tar.zst
+fi
 if ldd /usr/bin/calamares /usr/lib/calamares/modules/*/*.so | grep 'not found'; then
   echo "customize_airootfs.sh: the installer is missing libraries" >&2
   exit 1
