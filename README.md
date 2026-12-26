@@ -61,17 +61,17 @@ their versions.
 ## Download
 
 <!-- latest-iso -->
-Download [rivet-mixtape-2026.12.23-x86_64.iso](https://github.com/rivetsoft/rivet-mixtape/releases/download/v0.1.9/rivet-mixtape-2026.12.23-x86_64.iso) from the
+Download [rivet-mixtape-2026.12.26-x86_64.iso](https://github.com/rivetsoft/rivet-mixtape/releases/download/v0.1.12/rivet-mixtape-2026.12.26-x86_64.iso) from the
 [latest release](https://github.com/rivetsoft/rivet-mixtape/releases/latest), or in a terminal:
 
 ```sh
-curl -LO https://github.com/rivetsoft/rivet-mixtape/releases/download/v0.1.9/rivet-mixtape-2026.12.23-x86_64.iso
+curl -LO https://github.com/rivetsoft/rivet-mixtape/releases/download/v0.1.12/rivet-mixtape-2026.12.26-x86_64.iso
 ```
 <!-- /latest-iso -->
 
 It's about 1.6 GB and needs an x86_64 processor with AVX2, because CachyOS builds its packages
 for x86-64-v3. GitHub shows each file's SHA-256 checksum on the release; compare yours with
-<!-- latest-iso -->`sha256sum rivet-mixtape-2026.12.23-x86_64.iso`<!-- /latest-iso -->.
+<!-- latest-iso -->`sha256sum rivet-mixtape-2026.12.26-x86_64.iso`<!-- /latest-iso -->.
 
 ## Try it in a virtual machine
 
@@ -79,7 +79,7 @@ With QEMU, in the folder you downloaded it to:
 
 <!-- latest-iso -->
 ```sh
-qemu-system-x86_64 -enable-kvm -cpu host -smp 2 -m 4G -cdrom rivet-mixtape-2026.12.23-x86_64.iso -vga std -display gtk -usb -device usb-tablet
+qemu-system-x86_64 -enable-kvm -cpu host -smp 2 -m 4G -cdrom rivet-mixtape-2026.12.26-x86_64.iso -vga std -display gtk -usb -device usb-tablet
 ```
 <!-- /latest-iso -->
 
@@ -93,7 +93,7 @@ such as `/dev/sdb`, not a partition), and put it in place of `/dev/sdX`:
 
 <!-- latest-iso -->
 ```sh
-sudo dd if=rivet-mixtape-2026.12.23-x86_64.iso of=/dev/sdX bs=4M status=progress oflag=sync
+sudo dd if=rivet-mixtape-2026.12.26-x86_64.iso of=/dev/sdX bs=4M status=progress oflag=sync
 ```
 <!-- /latest-iso -->
 
