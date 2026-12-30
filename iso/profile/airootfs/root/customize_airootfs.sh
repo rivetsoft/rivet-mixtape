@@ -8,6 +8,10 @@ if [[ -f /etc/pam.d/greetd ]]; then
   sed -i '/pam_securetty\.so/d' /etc/pam.d/greetd
 fi
 
+# Rivet Lockbox's lines in greetd's and passwd's PAM files: a password login unlocks the
+# keyring, and the live session's autologin, with no password, leaves it to ask on first use.
+/usr/local/lib/rivet-mixtape/lockbox-pam /
+
 # Initialise the pacman keyring so `pacman -Syu` works in the live system.
 # rivet-keyring (from rivet-desktop) trusts Rivet's signing key, so its
 # repository can be used there too.

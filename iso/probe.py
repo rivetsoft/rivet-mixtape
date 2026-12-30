@@ -133,6 +133,8 @@ def main():
         ("softcore settings", "cat /home/liveuser/.config/softcore/settings"),
         ("greeter look", "ls -l /var/lib/rivet-greeter/liveuser 2>/dev/null || true"),
         ("apps on PATH", "command -v rivet-files rivet-edit rivet-terminal rivet-snip rivet-reader"),
+        ("lockbox PAM lines", "grep -H pam_rivet_lockbox /etc/pam.d/greetd /etc/pam.d/passwd"),
+        ("lockbox status", "runuser -u liveuser -- env XDG_RUNTIME_DIR=/run/user/1000 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus rivet-lockbox status 2>&1 || true"),
     ]
     failures = []
     for name, command in checks:
@@ -141,7 +143,7 @@ def main():
         say(out if out else "(empty)")
         if out.startswith("QGA ERROR") or out == "TIMEOUT":
             failures.append(name)
-        if name in ("rivet packages", "softcore process", "rivet-shell process") and not out:
+        if name in ("rivet packages", "softcore process", "rivet-shell process", "lockbox PAM lines") and not out:
             failures.append(name)
 
     say("\n=== screenshot ===")

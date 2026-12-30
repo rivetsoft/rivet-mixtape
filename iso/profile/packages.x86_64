@@ -18,6 +18,9 @@ limine
 # Rivet's keyring, the Noto fonts and the desktop portals, and makes the apps
 # the defaults. The ISO's own greetd settings are in airootfs/etc/greetd.
 rivet-desktop
+# Rivet Lockbox, the keyring rivet-desktop brings, named here too so the ISO never goes without
+# it; its PAM lines go in at build time (customize_airootfs.sh, lockbox-pam)
+rivet-lockbox
 
 # --- session services (rivet-desktop's optional dependencies the ISO needs) -
 dbus
