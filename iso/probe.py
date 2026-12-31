@@ -132,6 +132,7 @@ def main():
         ("rivet-shell process", "pgrep -a rivet-shell"),
         ("login entries", "ls /usr/share/wayland-sessions"),
         ("session desktop", "tr '\\0' '\\n' < /proc/$(pgrep -o -x rivet-shell)/environ | grep -E '^XDG_(CURRENT|SESSION)_DESKTOP='"),
+        ("portal routing", "ls /usr/share/xdg-desktop-portal/softcore-portals.conf; pgrep -a -f 'xdg-desktop-portal' || true"),
         ("softcore settings", "cat /home/liveuser/.config/softcore/settings"),
         ("greeter look", "ls -l /var/lib/rivet-greeter/liveuser 2>/dev/null || true"),
         ("apps on PATH", "command -v rivet-files rivet-edit rivet-terminal rivet-snip rivet-reader"),
@@ -147,6 +148,10 @@ def main():
             failures.append(name)
         # The login screen lists the desktop, Rivetsoft, and not Softcore on its own.
         if name == "login entries" and ("rivetsoft.desktop" not in out.split() or "softcore.desktop" in out.split()):
+            failures.append(name)
+        # Softcore's portals.conf hands every interface to Rivetsoft's backends, so no other
+        # desktop's backend is started.
+        if name == "portal routing" and ("softcore-portals.conf" not in out or "xdg-desktop-portal-gtk" in out):
             failures.append(name)
         if name == "session desktop" and "XDG_CURRENT_DESKTOP=Rivetsoft:softcore" not in out.split():
             failures.append(name)
