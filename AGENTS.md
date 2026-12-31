@@ -22,6 +22,12 @@ app, all through the `rivet-desktop` package. Rivet Manager is among them as the
   CachyOS's `cachyos-fish-config`; `usr/local/lib/rivet-mixtape/config.fish` greets with Rivet
   Fetch in place of fastfetch, put in skel by `customize_airootfs.sh` and `install-target`,
   because the package owns that skel file.
+- Rivet Lockbox is the keyring (rivet-desktop brings it; `packages.x86_64` and
+  `install-target` name it too). `usr/local/lib/rivet-mixtape/lockbox-pam` adds its PAM lines,
+  with `helper=`, to `/etc/pam.d/greetd` and `/etc/pam.d/passwd`: in the ISO from
+  `customize_airootfs.sh`, and in the installed system from `install-target`'s greeter step.
+  The live session's autologin has no password, so the module passes nothing and Rivet Lockbox
+  asks for a password the first time an app wants one; it never stops a login.
 - `iso/profile/` is the mkarchiso profile and `packages.x86_64` is the list of
   what ships. Builds run on a copy in a scratch directory: edit the profile,
   not generated files. `iso/out/`, `iso/run/` and `iso/test-results/` are

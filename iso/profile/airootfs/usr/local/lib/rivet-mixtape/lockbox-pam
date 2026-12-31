@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# Adds Rivet Lockbox's lines to a system's login and password PAM files, once each, so the
+# login password unlocks the keyring and a new one changes the keyring's too (rivetsoft/apps'
+# docs/keyring.md). The leading "-" makes a missing module harmless, the module never stops a
+# login, and a login with no password (the live session's autologin) passes nothing to it:
+# Rivet Lockbox then asks for a password the first time an app wants one.
+#
+#   lockbox-pam ROOT    the system's root folder: / in the ISO's chroot, the new system's in install-target
+set -euo pipefail
+
+root="${1:-/}"
+[[ -f "$root/usr/lib/security/pam_rivet_lockbox.so" ]] || exit 0
+helper=/usr/bin/rivet-lockbox
+
+add() {
+  local file="$1"
+  shift
+  [[ -f "$file" ]] || return 0
+  grep -q '^[^#]*pam_rivet_lockbox\.so' "$file" && return 0
+  {
+    printf '\n# Rivet Lockbox: unlock the keyring with the login password.\n'
+    printf '%s\n' "$@"
+  } >>"$file"
+}
+
+add "$root/etc/pam.d/greetd" \
+  "-auth      optional  pam_rivet_lockbox.so helper=$helper" \
+  "-session   optional  pam_rivet_lockbox.so helper=$helper" \
+  "-password  optional  pam_rivet_lockbox.so helper=$helper"
+add "$root/etc/pam.d/passwd" \
+  "-password  optional  pam_rivet_lockbox.so helper=$helper"

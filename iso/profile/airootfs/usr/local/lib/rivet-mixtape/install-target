@@ -20,7 +20,7 @@ in_root() { arch-chroot "$root" "$@"; }
 # which the ISO leaves out for size. CachyOS's own packages page picks most of these too, but
 # can be unticked; these can't.
 packages=(
-  rivet-keyring rivet-desktop
+  rivet-keyring rivet-desktop rivet-lockbox
   pipewire wireplumber polkit networkmanager matugen
   wl-clipboard grim slurp xwayland-satellite qt6-wayland htop
   firefox xdg-utils fish cachyos-fish-config pipewire-pulse pipewire-alsa bluez bluez-utils
@@ -73,6 +73,8 @@ case "$phase" in
     # Rivet Greeter in Softcore, through greetd, as rivet-desktop's example has it.
     install -Dm644 "$root/usr/share/rivet-desktop/greetd.toml" "$root/etc/greetd/config.toml"
     in_root systemctl enable --force greetd.service
+    # Rivet Lockbox's PAM lines, so the new account's login password unlocks its keyring.
+    /usr/local/lib/rivet-mixtape/lockbox-pam "$root"
     # The login screen shows each person's wallpaper and look from /var/lib/rivet-greeter.
     # Leave the new account's there now, so the first login screen has Dusk and the Retro
     # style too; Rivet Shell keeps it up to date from then on.
