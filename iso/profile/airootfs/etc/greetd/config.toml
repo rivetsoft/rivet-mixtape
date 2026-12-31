@@ -1,5 +1,6 @@
-# greetd: autologin into Softcore (which starts Rivet Shell) on boot.
-# Logging out drops back to Rivet Greeter, shown inside Softcore itself.
+# greetd: autologin into the Rivetsoft desktop (Softcore, which starts Rivet Shell) on boot,
+# through its login entry's launcher, which names the desktop Rivetsoft:softcore.
+# Logging out drops back to Rivet Greeter, shown inside Softcore itself, which offers Rivetsoft.
 [terminal]
 vt = 1
 
@@ -8,5 +9,5 @@ command = "softcore --greeter rivet-greeter"
 user = "greeter"
 
 [initial_session]
-command = "/usr/bin/softcore-session"
+command = "/usr/bin/rivetsoft-session"
 user = "liveuser"
