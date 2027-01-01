@@ -18,13 +18,6 @@ fi
 pacman-key --init
 pacman-key --populate archlinux cachyos rivet
 
-# Softcore's own portal answers screenshot/screen-sharing requests. Mask the
-# generic GTK backend so it cannot fight with it over those interfaces.
-if [[ -f /usr/share/dbus-1/services/org.freedesktop.impl.portal.desktop.gtk.service ]]; then
-  printf '[D-BUS Service]\nName=org.freedesktop.impl.portal.desktop.gtk\nExec=/usr/bin/true\n' \
-    >/usr/share/dbus-1/services/org.freedesktop.impl.portal.desktop.gtk.service
-fi
-
 # fish's settings for new accounts and liveuser: CachyOS's, greeting with Rivet Fetch. The skel
 # file is cachyos-fish-config's, so it can't come from the overlay, which pacstrap installs over.
 install -Dm644 /usr/local/lib/rivet-mixtape/config.fish /etc/skel/.config/fish/config.fish
