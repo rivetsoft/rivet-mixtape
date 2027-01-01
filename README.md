@@ -29,7 +29,8 @@ are pre-releases. [Where it's going](#where-its-going) has what comes next.
 
 ## What's on it
 
-- **Softcore**, the compositor, started by greetd and signed in as `liveuser`, who can use
+- **Softcore**, the compositor, started by greetd as the Rivetsoft desktop (the login screen
+  lists it as Rivetsoft) and signed in as `liveuser`, who can use
   `sudo` without a password. It starts **Rivet Shell**: the panel, dock, launcher, quick
   settings and wallpaper.
 - **Rivet Files, Rivet Edit, Rivet Terminal, Rivet Notes, Rivet FTP, Rivet Snip, Rivet Vice,

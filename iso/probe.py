@@ -130,6 +130,8 @@ def main():
         ("greetd active", "systemctl is-active greetd"),
         ("softcore process", "pgrep -a softcore"),
         ("rivet-shell process", "pgrep -a rivet-shell"),
+        ("login entries", "ls /usr/share/wayland-sessions"),
+        ("session desktop", "tr '\\0' '\\n' < /proc/$(pgrep -o -x rivet-shell)/environ | grep -E '^XDG_(CURRENT|SESSION)_DESKTOP='"),
         ("softcore settings", "cat /home/liveuser/.config/softcore/settings"),
         ("greeter look", "ls -l /var/lib/rivet-greeter/liveuser 2>/dev/null || true"),
         ("apps on PATH", "command -v rivet-files rivet-edit rivet-terminal rivet-snip rivet-reader"),
@@ -144,6 +146,11 @@ def main():
         if out.startswith("QGA ERROR") or out == "TIMEOUT":
             failures.append(name)
         if name in ("rivet packages", "softcore process", "rivet-shell process", "lockbox PAM lines") and not out:
+            failures.append(name)
+        # The login screen lists the desktop, Rivetsoft, and not Softcore on its own.
+        if name == "login entries" and ("rivetsoft.desktop" not in out.split() or "softcore.desktop" in out.split()):
+            failures.append(name)
+        if name == "session desktop" and "XDG_CURRENT_DESKTOP=Rivetsoft:softcore" not in out.split():
             failures.append(name)
 
     say("\n=== screenshot ===")
