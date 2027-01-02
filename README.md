@@ -47,8 +47,8 @@ are pre-releases. [Where it's going](#where-its-going) has what comes next.
   the dock.
 - **The everyday stuff we didn't write ourselves:** fish as the shell (CachyOS's setup, with
   Rivet Fetch saying hello in each new terminal), GParted for disks and USB drives, Bluetooth,
-  printing, NetworkManager's connection editor for VPNs and trickier Wi-Fi, and fonts for emoji
-  and for Chinese, Japanese and Korean.
+  power modes, printing, NetworkManager's connection editor for VPNs and trickier Wi-Fi, and
+  fonts for emoji and for Chinese, Japanese and Korean.
 - CachyOS's kernel (`linux-cachyos`), PipeWire, NetworkManager, `grim`, `slurp`,
   `wl-clipboard` and `htop`. No other desktop.
 - **Rivet Manager as the system's updater**, once installed: its tray says when updates are
