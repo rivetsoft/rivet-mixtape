@@ -66,6 +66,8 @@ pipewire-alsa
 # Bluetooth in quick settings
 bluez
 bluez-utils
+# power modes in quick settings
+power-profiles-daemon
 # adding a VPN (WireGuard and others NetworkManager knows), a hidden or enterprise Wi-Fi
 # network, or a fixed address
 nm-connection-editor

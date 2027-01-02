@@ -23,7 +23,7 @@ packages=(
   rivet-keyring rivet-desktop rivet-lockbox
   pipewire wireplumber polkit networkmanager matugen
   wl-clipboard grim slurp xwayland-satellite qt6-wayland htop
-  firefox xdg-utils fish cachyos-fish-config pipewire-pulse pipewire-alsa bluez bluez-utils
+  firefox xdg-utils fish cachyos-fish-config pipewire-pulse pipewire-alsa bluez bluez-utils power-profiles-daemon
   nm-connection-editor networkmanager-openvpn udisks2 ntfs-3g gparted xorg-xhost cups system-config-printer
   cachyos-packageinstaller noto-fonts-emoji noto-fonts-cjk hunspell-en_us
 )
@@ -73,6 +73,8 @@ case "$phase" in
     # Rivet Greeter in Softcore, through greetd, as rivet-desktop's example has it.
     install -Dm644 "$root/usr/share/rivet-desktop/greetd.toml" "$root/etc/greetd/config.toml"
     in_root systemctl enable --force greetd.service
+    # The power mode chosen last, from the start. CachyOS turns on Bluetooth and NetworkManager.
+    in_root systemctl enable power-profiles-daemon.service
     # Rivet Lockbox's PAM lines, so the new account's login password unlocks its keyring.
     /usr/local/lib/rivet-mixtape/lockbox-pam "$root"
     # The login screen shows each person's wallpaper and look from /var/lib/rivet-greeter.

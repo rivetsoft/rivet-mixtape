@@ -128,6 +128,8 @@ def main():
         ("rivet packages", "pacman -Q | grep -E '^(rivet|softcore)' | sort"),
         ("rivet repo in pacman.conf", "grep -A2 '^\\[rivet\\]' /etc/pacman.conf"),
         ("greetd active", "systemctl is-active greetd"),
+        ("laptop services", "systemctl is-enabled bluetooth NetworkManager power-profiles-daemon; systemctl --global is-enabled pipewire.socket pipewire-pulse.socket wireplumber"),
+        ("power modes", "busctl get-property org.freedesktop.UPower.PowerProfiles /org/freedesktop/UPower/PowerProfiles org.freedesktop.UPower.PowerProfiles ActiveProfile"),
         ("softcore process", "pgrep -a softcore"),
         ("rivet-shell process", "pgrep -a rivet-shell"),
         ("login entries", "ls /usr/share/wayland-sessions"),
@@ -147,6 +149,11 @@ def main():
         if out.startswith("QGA ERROR") or out == "TIMEOUT":
             failures.append(name)
         if name in ("rivet packages", "softcore process", "rivet-shell process", "lockbox PAM lines") and not out:
+            failures.append(name)
+        # Sound, Wi-Fi, Bluetooth and power modes work without turning anything on.
+        if name == "laptop services" and out.split() != ["enabled"] * 6:
+            failures.append(name)
+        if name == "power modes" and not out.startswith("s "):
             failures.append(name)
         # The login screen lists the desktop, Rivetsoft, and not Softcore on its own.
         if name == "login entries" and ("rivetsoft.desktop" not in out.split() or "softcore.desktop" in out.split()):
